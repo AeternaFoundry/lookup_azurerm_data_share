@@ -4,11 +4,17 @@ Map of data_share_lookup, attributes below
 Required:
     - account_id
     - name
+Optional:
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     account_id = string
     name       = string
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
