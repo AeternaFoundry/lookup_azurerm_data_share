@@ -24,6 +24,13 @@ EOT
     ])
     error_message = "DataShare name can only contain numbers, letters, - and _, and must be between 2 and 90 characters long."
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.data_share_lookup : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.account_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
 }
 
